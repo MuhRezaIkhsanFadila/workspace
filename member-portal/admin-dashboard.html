@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="dashboard admin-theme">
+      <aside class="sidebar">
+        <div class="brand">
+          <strong>Admin Console</strong>
+        </div>
+        <nav>
+          <a class="active" href="#">Overview</a>
+          <a href="#members">Members</a>
+          <a href="#events">Events</a>
+          <a href="#entitlements">Entitlements</a>
+          <a href="#promo">Promo</a>
+          <a href="#reports">Reports</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <section class="header-status">
+          <div>
+            <p>System Health</p>
+            <h2>72 Active Teams</h2>
+            <span class="tag success">Operational</span>
+          </div>
+          <div>
+            <p>Pendaftaran Menunggu</p>
+            <strong>5 Teams</strong>
+          </div>
+        </section>
+
+        <section class="card-grid">
+          <div class="card" id="members">
+            <h3>Verifikasi Member</h3>
+            <div class="event-item">
+              <div>
+                <strong>Tim Beta</strong>
+                <p class="muted">Daftar 20 Mei</p>
+              </div>
+              <button class="primary">Review</button>
+            </div>
+            <div class="event-item">
+              <div>
+                <strong>Vendor Nusantara</strong>
+                <p class="muted">Dokumen baru masuk</p>
+              </div>
+              <button class="primary">Review</button>
+            </div>
+          </div>
+
+          <div class="card" id="events">
+            <h3>Agenda Event</h3>
+            <div class="event-item">
+              <div>
+                <strong>Expo Tech 2026</strong>
+                <p class="muted">73% slot booth terisi</p>
+              </div>
+              <a href="#">Kelola</a>
+            </div>
+            <div class="event-item">
+              <div>
+                <strong>Community Workshop</strong>
+                <p class="muted">320 peserta terkonfirmasi</p>
+              </div>
+              <a href="#">Detail</a>
+            </div>
+          </div>
+
+          <div class="card" id="reports">
+            <h3>Ringkasan</h3>
+            <ul>
+              <li>Total pembayaran terkonfirmasi: 120</li>
+              <li>Promo aktif: 14</li>
+              <li>Tiket support terbuka: 8</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

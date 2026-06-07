@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Reza Ikhsan Fadila</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="scripts.js"></script>
+</head>
+<body>
+  <header class="hero" id="home">
+    <nav class="navbar">
+      <div class="logo">reza.<span>dev</span></div>
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <div class="hero-profile">
+        <img src="assets/profile.jpg" alt="Foto M. Reza Ikhsan Fadila" class="profile-photo" />
+        <div>
+          <p class="eyebrow">Mahasiswa TI • UNISKA Banjarmasin</p>
+          <h1>Halo, saya <span>M. Reza Ikhsan Fadila</span></h1>
+          <p class="hero-text">
+            Mahasiswa TI semester 4 di UNISKA Banjarmasin yang bagi waktunya antara nge-build antarmuka web dan
+            menganalisis peluang meme coin di jaringan Solana, Base, hingga Ethereum. Bikin visual yang rapi itu penting,
+            tapi bikin entry plan yang disiplin bareng komunitas crypto juga nggak kalah seru.
+          </p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#projects">Lihat Proyek</a>
+            <a class="btn secondary" href="#contact">Hubungi Saya</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span class="number">2+</span>
+              <span class="label">Tahun bereksperimen<br />dengan kode & desain</span>
+            </div>
+            <div>
+              <span class="number">5</span>
+              <span class="label">Proyek pribadi<br />& kolaborasi kampus</span>
+            </div>
+            <div>
+              <span class="number">∞</span>
+              <span class="label">Rasa penasaran<br />tentang teknologi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section id="about" class="section about">
+      <div class="section-heading">
+        <p class="eyebrow">Tentang Saya</p>
+        <h2>Seorang pembelajar yang suka mengutak-atik ide digital</h2>
+      </div>
+      <div class="about-grid">
+        <div class="bio-card">
+          <h3>Profil Singkat</h3>
+          <ul>
+            <li><span>Nama</span><p>: M. Reza Ikhsan Fadila</p></li>
+            <li><span>Tempat, Tgl Lahir</span><p>: Marabahan, 20 Januari 2006</p></li>
+            <li><span>Status</span><p>: Mahasiswa TI UNISKA Banjarmasin (Semester 4)</p></li>
+          </ul>
+          <p>
+            Saya tertarik memadukan logika pemrograman dengan estetika desain, sambil tetap update soal tren on-chain.
+            Selain bangun UI, saya rajin bikin jurnal entry untuk meme coin di Solana, Base, dan Ethereum supaya bisa
+            ngasih insight ke teman-teman komunitas.
+          </p>
+        </div>
+        <div class="focus-card">
+          <h3>Fokus Belajar</h3>
+          <div class="chip-group">
+            <span class="chip">Frontend Development</span>
+            <span class="chip">UI/UX Exploration</span>
+            <span class="chip">On-chain Research</span>
+            <span class="chip">Creative Coding</span>
+            <span class="chip">Product Thinking</span>
+          </div>
+          <p>
+            Saat ini lagi mendalami JavaScript modern, desain responsif, dan dashboard kecil untuk memantau watchlist
+            meme coin lintas chain.
+          </p>
+          <div class="highlight-box">
+            <p>Target berikutnya: bikin sistem otomatis buat alert entry/exit sambil tetap ngasih experience web yang halus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section skills">
+      <div class="section-heading">
+        <p class="eyebrow">Keahlian</p>
+        <h2>Kombinasi logika, estetika, dan rasa penasaran</h2>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <h3>Frontend</h3>
+          <p>Membangun layout responsif, animasi halus, serta komponen reusable.</p>
+          <ul>
+            <li>HTML5 & CSS3 (Flexbox, Grid)</li>
+            <li>JavaScript modern (ES6+)</li>
+            <li>Framework dasar: React / Vite</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>Design Sense</h3>
+          <p>Merancang pengalaman yang nyaman dengan tipografi dan warna yang harmonis.</p>
+          <ul>
+            <li>Figma / Pen & Paper</li>
+            <li>Color theory & komposisi</li>
+            <li>Microcopy & storytelling</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>Soft Skills</h3>
+          <p>Kolaborasi, iterasi cepat, dan komunikasi ide yang jelas.</p>
+          <ul>
+            <li>Problem solving</li>
+            <li>Leadership di project kampus</li>
+            <li>Documenting proses belajar</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects">
+      <div class="section-heading">
+        <p class="eyebrow">Proyek Pilihan</p>
+        <h2>Eksperimen yang mengasah naluri digital</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-tag">UI Exploration</div>
+          <h3>Dashboard Produktivitas</h3>
+          <p>
+            Konsep dashboard personal yang menampilkan progres tugas, mood tracker, dan playlist fokus.
+            Fokus pada layout modular dan transisi lembut.
+          </p>
+          <div class="project-meta">
+            <span>Figma • Framer</span>
+            <span>2025</span>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-tag">Web Build</div>
+          <h3>Landing Page Komunitas</h3>
+          <p>
+            Website ringan untuk komunitas kampus dengan highlight event, galeri, dan form pendaftaran. Dibuat mobile-first.
+          </p>
+          <div class="project-meta">
+            <span>HTML • Tailwind</span>
+            <span>2024</span>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-tag">Creative Coding</div>
+          <h3>Generative Poster</h3>
+          <p>
+            Eksperimen p5.js untuk membuat pola tipografi dinamis berdasarkan input suara. Tujuannya bikin seni interaktif.
+          </p>
+          <div class="project-meta">
+            <span>p5.js • Audio API</span>
+            <span>2024</span>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-tag">Tool Builder</div>
+          <h3>Makalah Generator</h3>
+          <p>
+            Web app bilingual untuk menyusun makalah formal otomatis plus konversi PDF↔DOCX langsung di browser. Dibuat modern, responsif, dan siap dipreview.
+          </p>
+          <div class="project-meta">
+            <span>HTML • Node • PDFKit</span>
+            <a class="btn secondary" href="../makalah-generator/index.html" target="_blank" rel="noopener">Buka Tool</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section quote">
+      <blockquote>
+        <p>
+          "Belajar teknologi itu kayak merakit puzzle tak berujung — makin kompleks, makin menarik ketika akhirnya nyambung."
+        </p>
+        <cite>— M. Reza Ikhsan Fadila</cite>
+      </blockquote>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="contact-card">
+        <p class="eyebrow">Mari terhubung</p>
+        <h2>Sampaikan ide, kolaborasi, atau sekadar say hi</h2>
+        <p>
+          Terbuka untuk projek freelance kecil, kolaborasi komunitas, atau kesempatan belajar bareng.
+          Kirim pesan lewat form di bawah atau hubungi langsung via email.
+        </p>
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name">Nama</label>
+            <input type="text" id="name" name="name" placeholder="Masukkan namamu" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" rows="4" placeholder="Ceritakan idemu" required></textarea>
+          </div>
+          <button type="submit" class="btn primary">Kirim Pesan</button>
+        </form>
+        <div class="contact-meta">
+          <a href="mailto:mrezaif20@gmail.com">mrezaif20@gmail.com</a>
+          <div class="socials">
+            <a href="https://instagram.com/Muhrezaikhsanfadil" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+            <a href="https://github.com/MuhRezaIkhsanFadila" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> M. Reza Ikhsan Fadila. Dibangun dengan rasa penasaran tinggi.</p>
+  </footer>
+</body>
+</html>

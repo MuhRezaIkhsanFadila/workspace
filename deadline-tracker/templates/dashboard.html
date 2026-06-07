@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Deadline Flow{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="card stat-card">
+        <span class="label">Total Tugas</span>
+        <strong>{{ stats.total }}</strong>
+    </article>
+    <article class="card stat-card">
+        <span class="label">Selesai</span>
+        <strong>{{ stats.done }}</strong>
+    </article>
+    <article class="card stat-card">
+        <span class="label">Belum selesai</span>
+        <strong>{{ stats.pending }}</strong>
+    </article>
+</section>
+
+<section class="card filter-card">
+    <div>
+        <h1>Tugasmu</h1>
+        <p class="muted">Filter dan cari tugas sesuai kebutuhan.</p>
+    </div>
+    <form method="get" class="filters">
+        <label>
+            <span>Status</span>
+            <select name="status" onchange="this.form.submit()">
+                <option value="all" {% if status_filter == 'all' %}selected{% endif %}>Semua</option>
+                {% for status in ['belum','proses','selesai'] %}
+                    <option value="{{ status }}" {% if status_filter == status %}selected{% endif %}>{{ status|capitalize }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Cari</span>
+            <input type="search" name="q" value="{{ search }}" placeholder="Nama tugas / matkul">
+        </label>
+        <button class="btn ghost" type="submit">Terapkan</button>
+    </form>
+    <a class="btn primary" href="{{ url_for('main.create_task') }}">+ Tugas Baru</a>
+</section>
+
+{% if tasks %}
+<section class="grid">
+    {% for task in tasks %}
+    <article class="card task-card"
+             data-deadline="{{ task.deadline.isoformat() }}"
+             data-status="{{ task.status }}">
+        <header>
+            <div>
+                <h2>{{ task.title }}</h2>
+                <p class="muted">{{ task.course }}</p>
+            </div>
+            <span class="badge {{ task.status }}">{{ task.status|capitalize }}</span>
+        </header>
+        <div class="deadline-row">
+            <span>{{ task.deadline.strftime('%d %b %Y %H:%M') }}</span>
+            <strong class="countdown">-</strong>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" style="width: {{ task.progress }}%"></div>
+        </div>
+        <div class="meta">
+            <div>
+                <span class="label">Progress</span>
+                <strong>{{ task.progress }}%</strong>
+            </div>
+            <div>
+                <span class="label">Dibuat</span>
+                <strong>{{ task.created_at.strftime('%d %b %Y') }}</strong>
+            </div>
+        </div>
+        <footer>
+            <a class="btn ghost" href="{{ url_for('main.edit_task', task_id=task.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('main.delete_task', task_id=task.id) }}" onsubmit="return confirm('Hapus tugas ini?')">
+                <button class="btn danger" type="submit">Hapus</button>
+            </form>
+        </footer>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<section class="card empty">
+    <h2>Belum ada tugas</h2>
+    <p>Tambah tugas pertamamu agar semua deadline terpantau.</p>
+    <a class="btn primary" href="{{ url_for('main.create_task') }}">Tambah Sekarang</a>
+</section>
+{% endif %}
+{% endblock %}

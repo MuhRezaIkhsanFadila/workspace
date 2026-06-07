@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlitzMart — Marketplace Produk Lokal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">⚡ BlitzMart</div>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#produk">Produk</a>
+      <a href="#unggulan">Unggulan</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#kontak" class="cta">Hubungi</a>
+    </nav>
+    <div class="header-actions">
+      <button class="ghost" id="authTrigger">Masuk / Daftar</button>
+      <div class="user-chip" id="userChip" hidden>
+        <span id="userBadge" aria-live="polite"></span>
+        <button id="logoutButton" aria-label="Keluar">Keluar</button>
+      </div>
+      <button class="cart-button" id="cartButton" aria-label="Buka keranjang">
+        🛒<span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Marketplace UMKM • Gratis Ongkir*</p>
+        <h1>Belanja produk lokal favoritmu dalam satu klik.</h1>
+        <p class="lede">Kurasi camilan, fesyen, dan perlengkapan rumah dari brand lokal terpilih. Bayar mudah, kirim cepat.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#produk">Mulai Belanja</a>
+          <a class="secondary" href="#unggulan">Lihat promo</a>
+        </div>
+        <ul class="hero-stats">
+          <li><span>250+</span> UMKM mitra</li>
+          <li><span>4.9/5</span> rating pelanggan</li>
+          <li><span>48 jam</span> estimasi kirim</li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <div class="card-head">
+          <p>Paket Flash Deal</p>
+          <strong>Hemat Rp45.000</strong>
+        </div>
+        <ul>
+          <li>Kopi Gayo 250gr</li>
+          <li>Keripik Ubi Pedas</li>
+          <li>Madu Hutan 150ml</li>
+        </ul>
+        <button>Ambil sekarang</button>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filter kategori">
+      <button class="active">Semua</button>
+      <button>Camilan</button>
+      <button>Minuman</button>
+      <button>Fesyen</button>
+      <button>Ruang & Dekor</button>
+    </section>
+
+    <section id="produk" class="product-grid" aria-label="Daftar produk">
+      <!-- Produk dirender oleh script.js -->
+    </section>
+
+    <section id="unggulan" class="features">
+      <article>
+        <h3>Kurasi Manual</h3>
+        <p>Setiap produk melewati penilaian rasa, kualitas, dan konsistensi stok.</p>
+      </article>
+      <article>
+        <h3>Dukungan UMKM</h3>
+        <p>85% keuntungan kembali ke produsen agar rantai pasok tetap sehat.</p>
+      </article>
+      <article>
+        <h3>Pengiriman Cepat</h3>
+        <p>Integrasi dengan 6 mitra logistik untuk rute nasional + same-day kota besar.</p>
+      </article>
+    </section>
+
+    <section id="testimoni" class="testimonials">
+      <h2>Suara Pelanggan</h2>
+      <div class="testi-items">
+        <figure>
+          <blockquote>"Kemasan rapih, rasa kopi khas banget. Support lokal jadi gampang!"</blockquote>
+          <figcaption>— Mira, Bandung</figcaption>
+        </figure>
+        <figure>
+          <blockquote>"Keranjang belanja ringan, tinggal klik ulang untuk pesanan favorit."</blockquote>
+          <figcaption>— Bimo, Yogyakarta</figcaption>
+        </figure>
+        <figure>
+          <blockquote>"Admin responsif, refund proses cuma 1 hari kerja."</blockquote>
+          <figcaption>— Sari, Jakarta</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontak">
+    <div>
+      <strong>Butuh bantuan?</strong>
+      <p>Email: hello@blitzmart.id | WhatsApp: +62 812-0000-1234</p>
+    </div>
+    <p>© 2026 BlitzMart. Dibangun penuh cinta untuk UMKM.</p>
+  </footer>
+
+  <section class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <header>
+      <h2>Keranjang</h2>
+      <button id="closeCart">✕</button>
+    </header>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary">
+      <p>Total: <strong id="cartTotal">Rp0</strong></p>
+      <button class="primary" id="checkoutButton">Checkout</button>
+    </div>
+  </section>
+
+  <section class="auth-modal" id="authModal" aria-hidden="true" aria-label="Form autentikasi">
+    <div class="auth-panel">
+      <header>
+        <h2>Akun BlitzMart</h2>
+        <button id="closeAuth" aria-label="Tutup formulir">✕</button>
+      </header>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-tab="login" role="tab">Masuk</button>
+        <button class="auth-tab" data-tab="register" role="tab">Daftar</button>
+      </div>
+      <form id="loginForm" class="auth-form active" novalidate>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="nama@contoh.com" required autocomplete="email" />
+        </label>
+        <label>
+          Kata sandi
+          <input type="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+        </label>
+        <button type="submit">Masuk</button>
+      </form>
+      <form id="registerForm" class="auth-form" novalidate>
+        <label>
+          Nama lengkap
+          <input type="text" name="name" placeholder="Zaa" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="nama@contoh.com" required autocomplete="email" />
+        </label>
+        <label>
+          Kata sandi
+          <input type="password" name="password" placeholder="Minimal 8 karakter" minlength="8" required autocomplete="new-password" />
+        </label>
+        <label>
+          Konfirmasi kata sandi
+          <input type="password" name="confirmPassword" placeholder="Ulangi kata sandi" minlength="8" required autocomplete="new-password" />
+        </label>
+        <button type="submit">Daftar</button>
+      </form>
+      <p class="auth-feedback" id="authFeedback" role="status"></p>
+    </div>
+  </section>
+
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <div class="auth-backdrop" id="authBackdrop" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

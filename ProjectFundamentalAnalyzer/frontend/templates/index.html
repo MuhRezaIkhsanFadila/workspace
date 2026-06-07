@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Fundamental Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="py-10 bg-gradient-to-r from-indigo-600 to-blue-500 shadow-lg">
+    <div class="max-w-5xl mx-auto px-6">
+      <h1 class="text-3xl md:text-4xl font-semibold">Project Fundamental Analyzer</h1>
+      <p class="mt-2 text-slate-200">Upload a zipped codebase to uncover its core characteristics, risks, and best-practice recommendations.</p>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl mx-auto w-full px-6 py-10 space-y-10">
+    <section class="bg-slate-900 rounded-xl border border-slate-800 p-6">
+      <form class="space-y-4" action="/analyze" method="post" enctype="multipart/form-data">
+        <label class="block text-slate-300 font-medium">
+          Upload .zip archive
+          <input type="file" name="file" accept=".zip" required class="mt-2 block w-full text-sm text-slate-100 bg-slate-800 border border-slate-700 rounded-lg p-2 focus:outline-none focus:ring focus:ring-blue-500">
+        </label>
+        <button class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-semibold">Analyze</button>
+      </form>
+    </section>
+
+    <section id="result">
+      {% if result %}
+      <div class="space-y-8">
+        <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+          <h2 class="text-2xl font-semibold mb-4">Analysis Overview</h2>
+          <p class="text-slate-300"><strong>Archive:</strong> {{ filename }}</p>
+          <p class="mt-4 leading-relaxed text-slate-200">{{ result.project_summary }}</p>
+          <p class="mt-2 text-slate-400"><strong>README snapshot:</strong> {{ result.readme_summary }}</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+            <h3 class="text-xl font-semibold mb-3">Languages</h3>
+            <ul class="list-disc list-inside text-slate-300">
+              {% for lang, count in result.languages.items() %}
+              <li>{{ lang }} — {{ count }} files</li>
+              {% else %}
+              <li>No language signals detected.</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+            <h3 class="text-xl font-semibold mb-3">Frameworks & Architecture</h3>
+            <p class="text-slate-300"><strong>Frameworks:</strong> {{ result.frameworks | join(", ") if result.frameworks else "None detected" }}</p>
+            <p class="text-slate-300 mt-2"><strong>Architecture hints:</strong> {{ result.architecture | join(", ") if result.architecture else "No patterns found" }}</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+            <h3 class="text-xl font-semibold mb-3">Important Files</h3>
+            <ul class="list-disc list-inside text-slate-300">
+              {% for file in result.important_files %}
+              <li>{{ file }}</li>
+              {% else %}
+              <li>No key files detected.</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+            <h3 class="text-xl font-semibold mb-3">Potential Code Smells</h3>
+            <ul class="list-disc list-inside text-slate-300">
+              {% for smell in result.code_smells %}
+              <li>{{ smell }}</li>
+              {% else %}
+              <li>No obvious smells detected.</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+          <h3 class="text-xl font-semibold mb-3">Security & Risk Insights</h3>
+          <ul class="list-disc list-inside text-slate-300">
+            {% for risk in result.security_risks %}
+            <li>{{ risk }}</li>
+            {% else %}
+            <li>No immediate risks detected.</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+          <h3 class="text-xl font-semibold mb-3">Structure Preview</h3>
+          <pre class="text-xs text-slate-300 overflow-auto">{{ result.structure | join('\n') }}</pre>
+        </div>
+      </div>
+      {% else %}
+      <div class="text-slate-400 text-center py-20 border border-dashed border-slate-700 rounded-xl">Upload a project archive to see detailed analysis.</div>
+      {% endif %}
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

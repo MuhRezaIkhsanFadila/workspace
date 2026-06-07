@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Insight Analyzer</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="blur-sphere sphere-1"></div>
+  <div class="blur-sphere sphere-2"></div>
+
+  <header class="py-12 relative">
+    <div class="max-w-5xl mx-auto px-6">
+      <p class="text-xs uppercase tracking-[0.4em] text-slate-400">ANALYZER</p>
+      <h1 class="text-4xl font-semibold mt-2">Code Insight Analyzer</h1>
+      <p class="text-slate-300 mt-4 max-w-3xl">
+        Tempelkan kode Python atau HTML lalu dapatkan penjelasan singkat mengenai fungsi, import, alur if/else,
+        serta indikasi input-output. Cocok buat kamu yang lagi belajar memahami kode yang baru ditemui.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 pb-16 grid gap-10">
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-2xl">
+      <div class="flex flex-wrap gap-3 mb-4">
+        <button class="sample-chip" data-sample="python">Contoh Python</button>
+        <button class="sample-chip" data-sample="html">Contoh HTML</button>
+        <button class="sample-chip" data-sample="clear">Kosongkan</button>
+      </div>
+      <label class="block text-slate-300 font-medium">Tempel kode kamu</label>
+      <textarea id="codeInput" class="mt-3 w-full h-72 bg-slate-950 border border-slate-800 rounded-2xl p-4 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="contoh:
+import math
+
+def luas_lingkaran(r):
+    if r <= 0:
+        raise ValueError('radius negatif')
+    return math.pi * r ** 2"></textarea>
+      <div class="flex flex-wrap gap-3 mt-4">
+        <button id="analyzeBtn" class="px-6 py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-semibold transition">Analisis Kode</button>
+        <button id="copyBtn" class="px-4 py-2 border border-slate-700 rounded-xl text-slate-300 hover:border-slate-500">Salin Ringkasan</button>
+      </div>
+    </section>
+
+    <section id="result" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-2xl">
+      <p class="text-slate-400 text-sm">Belum ada analisis. Tempel kode di atas lalu klik "Analisis".</p>
+    </section>
+  </main>
+
+  <script src="assets/analyzer.js"></script>
+</body>
+</html>

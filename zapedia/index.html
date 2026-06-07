@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zapedia | Marketplace Serba Ada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="logo">Zapedia</div>
+      <div class="search">
+        <input type="text" placeholder="Cari produk, toko, atau kategori" />
+        <button aria-label="Cari">🔍</button>
+      </div>
+      <nav>
+        <a href="#promo">Promo</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#flash">Flash Sale</a>
+        <a href="#official">Official Store</a>
+        <a href="#auth">Login &amp; Daftar</a>
+      </nav>
+      <div class="cta">
+        <button class="ghost" data-scroll="auth-login">Masuk</button>
+        <button class="solid" data-scroll="auth-register">Daftar</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="tag">#1 Pilihan Belanja Zeta Nation</p>
+          <h1>Belanja apa pun, kirim ke mana pun, <span>semuanya di Zapedia.</span></h1>
+          <p class="subtitle">
+            Pengalaman marketplace layaknya Tokopedia: aman, cepat, dan penuh promo
+            untuk kebutuhan harian hingga gaya hidup.
+          </p>
+          <div class="hero-actions">
+            <button class="solid">Mulai Belanja</button>
+            <button class="ghost" data-scroll="auth-register">Daftar Sebagai Seller</button>
+          </div>
+          <ul class="hero-stats">
+            <li>
+              <strong>50JT+</strong>
+              <span>Produk aktif</span>
+            </li>
+            <li>
+              <strong>8JT</strong>
+              <span>Seller terverifikasi</span>
+            </li>
+            <li>
+              <strong>99,3%</strong>
+              <span>Pengiriman tepat waktu</span>
+            </li>
+          </ul>
+        </div>
+        <div class="hero-card" aria-label="Promo Zapedia">
+          <p>Flash Sale</p>
+          <h2>Mulai 9rb</h2>
+          <p>Setiap jam on-time</p>
+          <button>Lihat Jadwal</button>
+        </div>
+      </section>
+
+      <section id="promo" class="promo-grid">
+        <article>
+          <h3>Zapedia Points</h3>
+          <p>Belanja hemat, tukar poin jadi ongkir.</p>
+          <button>Aktifkan</button>
+        </article>
+        <article>
+          <h3>Bayar Nanti</h3>
+          <p>Cicilan 0% sampai 12 bulan.</p>
+          <button>Ajukan</button>
+        </article>
+        <article>
+          <h3>Zapedia Care</h3>
+          <p>Proteksi barang elektronik &amp; gadget.</p>
+          <button>Pelajari</button>
+        </article>
+      </section>
+
+      <section id="kategori" class="category">
+        <div class="section-header">
+          <h2>Kategori Populer</h2>
+          <a href="#">Lihat Semua</a>
+        </div>
+        <div class="category-grid">
+          <button>Elektronik</button>
+          <button>Fashion</button>
+          <button>Perlengkapan Rumah</button>
+          <button>Gaming</button>
+          <button>Makanan &amp; Minuman</button>
+          <button>Kecantikan</button>
+          <button>Olahraga</button>
+          <button>Hobi &amp; Koleksi</button>
+        </div>
+      </section>
+
+      <section id="flash" class="flash-sale">
+        <div class="section-header">
+          <h2>Flash Sale • Berakhir Dalam <span id="countdown">00:29:41</span></h2>
+          <a href="#">Lihat Jadwal</a>
+        </div>
+        <div class="card-grid">
+          <article class="product">
+            <div class="badge">-45%</div>
+            <div class="thumb" aria-hidden="true"></div>
+            <h3>Headset Wireless ANC</h3>
+            <p class="price">Rp899.000</p>
+            <p class="meta">Stok 63%</p>
+            <button>Tambah ke Keranjang</button>
+          </article>
+          <article class="product">
+            <div class="badge">-60%</div>
+            <div class="thumb" aria-hidden="true"></div>
+            <h3>Vitamin D &amp; C Bundle</h3>
+            <p class="price">Rp59.000</p>
+            <p class="meta">Stok 18%</p>
+            <button>Tambah ke Keranjang</button>
+          </article>
+          <article class="product">
+            <div class="badge">-35%</div>
+            <div class="thumb" aria-hidden="true"></div>
+            <h3>Air Fryer 5L</h3>
+            <p class="price">Rp699.000</p>
+            <p class="meta">Stok 42%</p>
+            <button>Tambah ke Keranjang</button>
+          </article>
+          <article class="product">
+            <div class="badge">-50%</div>
+            <div class="thumb" aria-hidden="true"></div>
+            <h3>Set Skin Care Brightening</h3>
+            <p class="price">Rp199.000</p>
+            <p class="meta">Stok 11%</p>
+            <button>Tambah ke Keranjang</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="official" class="official-store">
+        <div class="section-header">
+          <h2>Official Store Terbaru</h2>
+          <a href="#">Lihat Semua</a>
+        </div>
+        <div class="partner-logos">
+          <div>ZapGadget</div>
+          <div>Rumah Sehat</div>
+          <div>GlowLab</div>
+          <div>GameForge</div>
+          <div>UrbanStyle</div>
+          <div>KitchenPro</div>
+        </div>
+      </section>
+
+      <section id="auth" class="auth-section">
+        <div class="section-header stack">
+          <div>
+            <h2>Login &amp; Daftar Zapedia</h2>
+            <p>
+              Autentikasi sederhana berbasis MySQL. Cocok sebagai fondasi sebelum lanjut ke sistem
+              pembayaran, seller tools, dan anti-fraud.
+            </p>
+          </div>
+          <span class="pill">Beta</span>
+        </div>
+        <div class="auth-grid">
+          <form id="auth-register" class="auth-card" autocomplete="off">
+            <h3>Daftar Akun Baru</h3>
+            <p class="form-desc">Buat akun buyer/seller dalam hitungan detik.</p>
+            <label class="form-group">
+              <span>Nama Lengkap</span>
+              <input type="text" name="fullName" placeholder="Contoh: Rara Anindita" required />
+            </label>
+            <label class="form-group">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="nama@email.com" required />
+            </label>
+            <label class="form-group">
+              <span>Password</span>
+              <input type="password" name="password" placeholder="Minimal 6 karakter" required />
+            </label>
+            <button class="solid" type="submit">Buat Akun</button>
+            <p class="form-status" data-status="auth-register"></p>
+          </form>
+
+          <form id="auth-login" class="auth-card" autocomplete="off">
+            <h3>Masuk Zapedia</h3>
+            <p class="form-desc">Akses dashboard transaksi &amp; pengiriman.</p>
+            <label class="form-group">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="nama@email.com" required />
+            </label>
+            <label class="form-group">
+              <span>Password</span>
+              <input type="password" name="password" placeholder="••••••" required />
+            </label>
+            <button class="ghost" type="submit">Masuk</button>
+            <p class="form-status" data-status="auth-login"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="testimoni">
+        <div class="section-header">
+          <h2>Apa kata pengguna</h2>
+        </div>
+        <div class="testi-grid">
+          <article>
+            <p>
+              "Zapedia bikin belanja kebutuhan kantor super praktis. Diskonnya real,
+              logistiknya on point."
+            </p>
+            <strong>Aldi • Lead Procurement</strong>
+          </article>
+          <article>
+            <p>
+              "Aku pindah dari marketplace lain karena fitur seller tools Zapedia bener-bener
+              mempermudah optimasi toko."
+            </p>
+            <strong>Rara • Owner Moonlight Atelier</strong>
+          </article>
+          <article>
+            <p>
+              "Program loyalti dan gamifikasi belanjanya bikin tiap checkout terasa rewarding."
+            </p>
+            <strong>Neo • Tech Enthusiast</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <h4>Zapedia</h4>
+        <p>Marketplace serba ada dengan pengalaman setara Tokopedia.</p>
+      </div>
+      <div>
+        <h4>Produk</h4>
+        <ul>
+          <li><a href="#">Zapedia Ads</a></li>
+          <li><a href="#">Zapedia Care</a></li>
+          <li><a href="#">Zapedia Points</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dukungan</h4>
+        <ul>
+          <li><a href="#">Pusat Bantuan</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Syarat &amp; Ketentuan</a></li>
+        </ul>
+      </div>
+      <div class="download">
+        <h4>Download Aplikasi</h4>
+        <button>App Store</button>
+        <button>Play Store</button>
+      </div>
+    </footer>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>

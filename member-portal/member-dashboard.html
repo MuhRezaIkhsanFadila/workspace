@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Member</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="brand">
+          <strong>Member Portal</strong>
+        </div>
+        <nav>
+          <a class="active" href="#">Beranda</a>
+          <a href="#events">Events & Resources</a>
+          <a href="#entitlements">Hak Akses & Promo</a>
+          <a href="#team">Tim & Profil</a>
+          <a href="#support">Support</a>
+        </nav>
+        <div class="support-box">
+          <strong>Butuh bantuan?</strong>
+          <p>Hubungi admin langsung untuk update hak akses.</p>
+          <button class="primary">Hubungi Admin</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="header-status">
+          <div>
+            <p>Status Tim</p>
+            <h2>Tim Alpha - Tier Silver</h2>
+            <span class="tag success">Terverifikasi</span>
+          </div>
+          <div>
+            <p>Klaim promo aktif:</p>
+            <strong>2 Promo</strong>
+          </div>
+        </section>
+
+        <section class="card-grid" id="events">
+          <div class="card">
+            <h3>Event Aktif</h3>
+            <div class="event-item">
+              <div>
+                <strong>Expo Tech 2026</strong>
+                <p class="muted">21–23 Mei • Booth C-12</p>
+              </div>
+              <button class="primary">Lihat Detail</button>
+            </div>
+            <div class="event-item">
+              <div>
+                <strong>Community Workshop</strong>
+                <p class="muted">30 Mei • Online</p>
+              </div>
+              <a href="#">Akses Materi</a>
+            </div>
+          </div>
+
+          <div class="card" id="entitlements">
+            <h3>Hak Akses</h3>
+            <div class="promo-item">
+              <div>
+                <strong>Booth Priority</strong>
+                <p class="muted">Berlaku sampai 31 Mei</p>
+              </div>
+              <span class="tag success">Aktif</span>
+            </div>
+            <div class="promo-item">
+              <div>
+                <strong>Diskon Vendor 10%</strong>
+                <p class="muted">Kode: ALPHA10</p>
+              </div>
+              <span class="tag warning">Expiring</span>
+            </div>
+          </div>
+
+          <div class="card" id="team">
+            <h3>Anggota Tim</h3>
+            <div class="member-row">
+              <div>
+                <strong>Rani Pratama</strong>
+                <p class="muted">Owner</p>
+              </div>
+              <a href="#">Kelola</a>
+            </div>
+            <div class="member-row">
+              <div>
+                <strong>Bima Adi</strong>
+                <p class="muted">Finance</p>
+              </div>
+              <a href="#">Kelola</a>
+            </div>
+            <button class="primary" style="margin-top: 16px; width: 100%;">Tambah Anggota</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Notifikasi & Support</h3>
+          <div class="event-item">
+            <div>
+              <strong>Perpanjangan promo</strong>
+              <p class="muted">Ajukan sebelum 25 Mei untuk bonus slot.</p>
+            </div>
+            <a href="#">Ajukan</a>
+          </div>
+          <div class="event-item">
+            <div>
+              <strong>Tiket Support #1820</strong>
+              <p class="muted">Menunggu update admin</p>
+            </div>
+            <span class="tag warning">Pending</span>
+          </div>
+          <div class="event-item" id="support">
+            <div>
+              <strong>Buat tiket baru</strong>
+              <p class="muted">Sampaikan kebutuhan tim kamu</p>
+            </div>
+            <button class="primary">Buat Tiket</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

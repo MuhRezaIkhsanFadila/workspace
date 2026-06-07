@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Login & Daftar</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <style>
+      .switcher {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 6px;
+        margin-bottom: 24px;
+      }
+      .switcher button {
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        padding: 10px 0;
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--muted);
+      }
+      .switcher button.active {
+        background: var(--card-bg);
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        color: var(--text);
+      }
+      .form-panel {
+        display: none;
+      }
+      .form-panel.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="auth-card">
+        <div class="switcher">
+          <button id="loginTab" class="active">Login</button>
+          <button id="registerTab">Daftar Member</button>
+        </div>
+
+        <section id="loginPanel" class="form-panel active">
+          <h1>Masuk ke Portal</h1>
+          <p>Login sebagai Admin atau Member.</p>
+          <form>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" placeholder="team@domain.com" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="••••••••" required />
+            </div>
+            <div class="field">
+              <label for="login-role">Masuk sebagai</label>
+              <select id="login-role">
+                <option value="member">Member</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <button class="primary" type="submit">Masuk</button>
+          </form>
+          <div class="actions">
+            <a href="#">Lupa password?</a>
+          </div>
+        </section>
+
+        <section id="registerPanel" class="form-panel">
+          <h1>Daftar Member Tim</h1>
+          <p>Form umum untuk perwakilan tim.</p>
+          <form>
+            <div class="field">
+              <label for="reg-team-name">Nama Tim / Organisasi</label>
+              <input type="text" id="reg-team-name" placeholder="Contoh: Tim Alpha" required />
+            </div>
+            <div class="field">
+              <label for="reg-team-email">Email Resmi Tim</label>
+              <input type="email" id="reg-team-email" placeholder="team@domain.com" required />
+            </div>
+            <div class="field">
+              <label for="reg-team-type">Jenis Tim</label>
+              <select id="reg-team-type">
+                <option value="organizer">Organizer</option>
+                <option value="sponsor">Sponsor</option>
+                <option value="vendor">Vendor</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-document">Dokumen Pendukung (opsional)</label>
+              <input type="file" id="reg-document" />
+            </div>
+            <div class="field">
+              <label for="reg-pic-name">Nama PIC</label>
+              <input type="text" id="reg-pic-name" placeholder="Nama Lengkap" required />
+            </div>
+            <div class="field">
+              <label for="reg-pic-role">Jabatan PIC</label>
+              <input type="text" id="reg-pic-role" placeholder="Contoh: Manager Operasional" />
+            </div>
+            <div class="field">
+              <label for="reg-pic-phone">Nomor Telepon / WA</label>
+              <input type="tel" id="reg-pic-phone" placeholder="08xxxxxxxxxx" required />
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" placeholder="Minimal 8 karakter" required />
+            </div>
+            <div class="field">
+              <label for="reg-confirm">Konfirmasi Password</label>
+              <input type="password" id="reg-confirm" placeholder="Ulangi password" required />
+            </div>
+            <label>
+              <input type="checkbox" required />
+              Saya menyetujui syarat & ketentuan
+            </label>
+            <button class="primary" type="submit">Kirim Pendaftaran</button>
+          </form>
+          <div class="actions">
+            <span>Sudah terverifikasi?</span>
+            <button id="switchLogin" style="border: none; background: none; color: var(--primary); cursor: pointer;">Masuk sekarang</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const loginTab = document.getElementById('loginTab');
+      const registerTab = document.getElementById('registerTab');
+      const loginPanel = document.getElementById('loginPanel');
+      const registerPanel = document.getElementById('registerPanel');
+      const switchLogin = document.getElementById('switchLogin');
+
+      function showPanel(panel) {
+        if (panel === 'login') {
+          loginPanel.classList.add('active');
+          registerPanel.classList.remove('active');
+          loginTab.classList.add('active');
+          registerTab.classList.remove('active');
+        } else {
+          registerPanel.classList.add('active');
+          loginPanel.classList.remove('active');
+          registerTab.classList.add('active');
+          loginTab.classList.remove('active');
+        }
+      }
+
+      loginTab.addEventListener('click', () => showPanel('login'));
+      registerTab.addEventListener('click', () => showPanel('register'));
+      switchLogin.addEventListener('click', () => showPanel('login'));
+    </script>
+  </body>
+</html>

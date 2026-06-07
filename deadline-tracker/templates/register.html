@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Daftar · Deadline Flow{% endblock %}
+
+{% block content %}
+<section class="card auth-card">
+    <h1>Buat Akun</h1>
+    <p class="muted">Pantau semua deadline di satu tempat.</p>
+    <form method="post" class="form-grid" autocomplete="off">
+        <label>
+            <span>Username</span>
+            <input type="text" name="username" minlength="3" required>
+        </label>
+        <label>
+            <span>Password</span>
+            <input type="password" name="password" minlength="6" required>
+        </label>
+        <label>
+            <span>Konfirmasi Password</span>
+            <input type="password" name="confirm" minlength="6" required>
+        </label>
+        <button class="btn primary" type="submit">Daftar</button>
+    </form>
+    <p class="muted">Sudah punya akun? <a href="{{ url_for('main.login') }}">Login</a>.</p>
+</section>
+{% endblock %}

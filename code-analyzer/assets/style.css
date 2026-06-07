@@ -1,0 +1,63 @@
+body {
+  font-family: 'Inter', 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.blur-sphere {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(120px);
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.sphere-1 {
+  width: 320px;
+  height: 320px;
+  background: #2563eb;
+  top: -80px;
+  right: 5%;
+}
+
+.sphere-2 {
+  width: 260px;
+  height: 260px;
+  background: #a855f7;
+  bottom: 10%;
+  left: -60px;
+}
+
+main, header {
+  position: relative;
+  z-index: 1;
+}
+
+#result ul {
+  list-style: disc;
+  margin-left: 1.25rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(14, 165, 233, 0.2);
+  color: rgb(125, 211, 252);
+  margin-right: 0.35rem;
+}
+
+.sample-chip {
+  background: rgba(59, 130, 246, 0.15);
+  color: #bfdbfe;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  transition: all 0.2s ease;
+}
+
+.sample-chip:hover {
+  background: rgba(59, 130, 246, 0.3);
+}

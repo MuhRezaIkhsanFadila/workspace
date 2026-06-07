@@ -1,0 +1,56 @@
+<svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="600" fill="#f6eedc"/>
+  <g transform="translate(120 60)">
+    <rect x="120" y="0" width="240" height="60" fill="#0f1728"/>
+    <rect x="150" y="0" width="180" height="20" fill="#111f38"/>
+    <rect x="150" y="20" width="180" height="40" fill="#111f38"/>
+    <text x="240" y="50" text-anchor="middle" font-family="'Press Start 2P', 'VT323', monospace" font-size="28" fill="#fefefe">ガチャ</text>
+    <!-- ears -->
+    <rect x="40" y="100" width="60" height="80" fill="#0f1728"/>
+    <rect x="400" y="100" width="60" height="80" fill="#0f1728"/>
+    <rect x="60" y="120" width="40" height="60" fill="#2b6ef5"/>
+    <rect x="400" y="120" width="40" height="60" fill="#2b6ef5"/>
+
+    <!-- body background -->
+    <rect x="20" y="140" width="440" height="360" fill="#0f1728"/>
+    <rect x="40" y="160" width="400" height="320" fill="#2b6ef5"/>
+    <rect x="80" y="200" width="320" height="260" fill="#4f8dff"/>
+
+    <!-- arms -->
+    <rect x="-10" y="230" width="60" height="160" fill="#2b6ef5"/>
+    <rect x="-20" y="260" width="40" height="100" fill="#0f1728"/>
+    <rect x="420" y="230" width="60" height="160" fill="#2b6ef5"/>
+    <rect x="460" y="260" width="40" height="100" fill="#0f1728"/>
+
+    <!-- legs -->
+    <rect x="80" y="420" width="80" height="80" fill="#0f1728"/>
+    <rect x="320" y="420" width="80" height="80" fill="#0f1728"/>
+    <rect x="90" y="420" width="70" height="60" fill="#2b6ef5"/>
+    <rect x="330" y="420" width="70" height="60" fill="#2b6ef5"/>
+
+    <!-- face -->
+    <rect x="120" y="200" width="40" height="60" fill="#0f1728"/>
+    <rect x="320" y="200" width="40" height="60" fill="#0f1728"/>
+    <rect x="160" y="240" width="200" height="120" fill="#fffefe"/>
+    <rect x="200" y="260" width="40" height="40" fill="#0f1728"/>
+    <rect x="260" y="260" width="40" height="40" fill="#0f1728"/>
+    <rect x="220" y="310" width="80" height="30" fill="#0f1728"/>
+    <rect x="200" y="340" width="40" height="20" fill="#0f1728"/>
+    <rect x="260" y="340" width="40" height="20" fill="#0f1728"/>
+
+    <!-- sunglasses -->
+    <rect x="150" y="220" width="220" height="30" fill="#0f1728"/>
+    <rect x="150" y="220" width="40" height="30" fill="#101d35"/>
+    <rect x="330" y="220" width="40" height="30" fill="#101d35"/>
+    <rect x="150" y="220" width="20" height="30" fill="#fffefe" opacity="0.2"/>
+    <rect x="350" y="220" width="20" height="30" fill="#fffefe" opacity="0.2"/>
+
+    <!-- chain -->
+    <rect x="200" y="360" width="120" height="20" fill="#f2c94c"/>
+    <rect x="220" y="380" width="80" height="20" fill="#f2c94c"/>
+    <rect x="240" y="400" width="40" height="40" fill="#f2c94c"/>
+    <rect x="250" y="440" width="20" height="20" fill="#f2c94c"/>
+  </g>
+
+  <text x="300" y="550" text-anchor="middle" font-size="54" font-family="'Noto Sans JP', 'Yu Gothic', sans-serif" fill="#111f38" font-weight="700">ガチャ丸</text>
+</svg>

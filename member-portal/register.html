@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Member Tim</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="auth-card">
+        <h1>Daftar sebagai Member</h1>
+        <p>Formulir untuk perwakilan tim yang ingin mendapatkan hak akses.</p>
+        <form>
+          <div class="field">
+            <label for="team-name">Nama Tim / Organisasi</label>
+            <input type="text" id="team-name" placeholder="Contoh: Tim Alpha" required />
+          </div>
+          <div class="field">
+            <label for="team-email">Email Resmi Tim</label>
+            <input type="email" id="team-email" placeholder="team@domain.com" required />
+          </div>
+          <div class="field">
+            <label for="team-type">Jenis Tim</label>
+            <select id="team-type">
+              <option value="organizer">Organizer</option>
+              <option value="sponsor">Sponsor</option>
+              <option value="vendor">Vendor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="document">Dokumen Pendukung (opsional)</label>
+            <input type="file" id="document" />
+          </div>
+          <div class="field">
+            <label for="pic-name">Nama PIC</label>
+            <input type="text" id="pic-name" placeholder="Nama Lengkap" required />
+          </div>
+          <div class="field">
+            <label for="pic-phone">Nomor Telepon</label>
+            <input type="tel" id="pic-phone" placeholder="08xxxxxxxxxx" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Minimal 8 karakter" required />
+          </div>
+          <div class="field">
+            <label for="confirm-password">Konfirmasi Password</label>
+            <input type="password" id="confirm-password" placeholder="Ulangi password" required />
+          </div>
+          <label>
+            <input type="checkbox" required />
+            Saya menyetujui syarat & ketentuan
+          </label>
+          <button class="primary" type="submit">Kirim Pendaftaran</button>
+        </form>
+        <div class="actions" style="margin-top: 16px;">
+          <span>Sudah punya akun?</span>
+          <a href="login.html">Masuk di sini</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

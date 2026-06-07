@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makalah Generator • Otomatis & Konversi Dokumen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Makalah Generator</p>
+      <h1>Susun makalah formal & konversi PDF ↔ DOCX dalam hitungan detik.</h1>
+      <p>
+        Sesuai kaidah kebahasaan baku: struktur BAB lengkap, paragraf terformat rapi, dan opsi unduhan DOCX atau PDF.
+        Plus, tersedia alat konversi dua arah yang aman dijalankan secara lokal.
+      </p>
+      <div class="hero-cta">
+        <a href="#generator" class="btn primary">Mulai Membuat Makalah</a>
+        <a href="#converter" class="btn secondary">Konversi Dokumen</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stat">
+        <span>100%</span>
+        <p>Kaidah bahasa Indonesia formal</p>
+      </div>
+      <div class="stat">
+        <span>2 format</span>
+        <p>DOCX & PDF siap unduh</p>
+      </div>
+      <div class="stat">
+        <span>±30 detik</span>
+        <p>Proses rata-rata</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="generator" class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Penyusunan Makalah</p>
+          <h2>Lengkapi data, sistem yang menyusun secara otomatis.</h2>
+        </div>
+        <div class="format-toggle">
+          <label>
+            <input type="radio" name="format" value="docx" checked />
+            <span>DOCX</span>
+          </label>
+          <label>
+            <input type="radio" name="format" value="pdf" />
+            <span>PDF</span>
+          </label>
+        </div>
+      </div>
+      <form id="makalahForm" class="form-grid">
+        <label>
+          Judul Makalah
+          <input type="text" name="title" placeholder="Contoh: Transformasi Digital di Kampus" required />
+        </label>
+        <label>
+          Latar Belakang
+          <textarea name="tema" rows="4" placeholder="Paparkan konteks masalah dan urgensinya." required></textarea>
+        </label>
+        <label>
+          Rumusan Masalah
+          <textarea name="rumusanMasalah" rows="3" placeholder="Pertanyaan inti yang ingin dijawab." required></textarea>
+        </label>
+        <label>
+          Tujuan Penulisan
+          <textarea name="tujuan" rows="3" placeholder="Tujuan umum dan khusus makalah." required></textarea>
+        </label>
+        <label>
+          Kata Kunci (pisahkan dengan koma)
+          <input type="text" name="kataKunci" placeholder="teknologi informasi, mahasiswa, literasi digital" />
+        </label>
+        <label>
+          Uraian Pembahasan Singkat
+          <textarea name="isiRingkas" rows="4" placeholder="Inti analisis atau pembahasan utama."></textarea>
+        </label>
+        <label>
+          Penutup / Kesimpulan
+          <textarea name="penutup" rows="3" placeholder="Kesimpulan umum dan arah saran."></textarea>
+        </label>
+        <label>
+          Daftar Pustaka (pisahkan baris)
+          <textarea name="daftarPustaka" rows="4" placeholder="Nama Penulis. (Tahun). Judul. Kota: Penerbit."></textarea>
+        </label>
+        <button type="submit" class="btn primary full">Generate & Unduh</button>
+      </form>
+      <p class="helper">Output akan otomatis terunduh setelah proses selesai.</p>
+    </section>
+
+    <section id="converter" class="panel converter">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Konversi Dokumen</p>
+          <h2>Ubah PDF ke DOCX atau sebaliknya tanpa ribet.</h2>
+        </div>
+      </div>
+      <div class="converter-grid">
+        <article>
+          <h3>PDF → DOCX</h3>
+          <p>Ekstrak isi PDF dan jadikan dokumen Word yang siap diedit.</p>
+          <form class="convert-form" data-endpoint="/api/convert/pdf-to-docx">
+            <input type="file" accept="application/pdf" required />
+            <button type="submit" class="btn secondary">Konversi PDF</button>
+          </form>
+        </article>
+        <article>
+          <h3>DOCX → PDF</h3>
+          <p>Konversi Word ke PDF formal dengan layout rapi.</p>
+          <form class="convert-form" data-endpoint="/api/convert/docx-to-pdf">
+            <input type="file" accept=".docx" required />
+            <button type="submit" class="btn secondary">Konversi DOCX</button>
+          </form>
+        </article>
+      </div>
+      <p class="helper">Proses berjalan lokal di server ini, tanpa upload ke pihak ketiga.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <p>© <span id="year"></span> Makalah Generator. Dibangun untuk memenuhi kaidah penulisan ilmiah berbahasa Indonesia.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

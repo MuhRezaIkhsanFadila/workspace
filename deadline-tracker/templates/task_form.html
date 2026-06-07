@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% set is_edit = (action == 'edit') %}
+{% block title %}{{ 'Edit' if is_edit else 'Tambah' }} Tugas · Deadline Flow{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ 'Edit Tugas' if is_edit else 'Tambah Tugas' }}</h1>
+    <form method="post" class="form-grid">
+        <label>
+            <span>Nama Tugas</span>
+            <input type="text" name="title" value="{{ task.title if task else '' }}" minlength="3" required>
+        </label>
+        <label>
+            <span>Matkul</span>
+            <input type="text" name="course" value="{{ task.course if task else '' }}" minlength="3" required>
+        </label>
+        <label>
+            <span>Deadline</span>
+            <input type="datetime-local" name="deadline" value="{{ task.deadline.strftime('%Y-%m-%dT%H:%M') if task else '' }}" required>
+        </label>
+        <label>
+            <span>Progress (%)</span>
+            <input type="number" name="progress" min="0" max="100" value="{{ task.progress if task else 0 }}" required>
+        </label>
+        <label>
+            <span>Status</span>
+            <select name="status" required>
+                {% for status in statuses %}
+                    <option value="{{ status }}" {% if task and task.status == status %}selected{% endif %}>{{ status|capitalize }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <div class="form-actions">
+            <a class="btn ghost" href="{{ url_for('main.dashboard') }}">Batal</a>
+            <button class="btn primary" type="submit">Simpan</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
